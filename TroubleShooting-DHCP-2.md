@@ -5,7 +5,7 @@
 
 ---
 
-## 1. 🐞 Bug Report
+## 1. Bug Report
 
 ### **Description du système** : 
 L’entreprise WoodyToys utilise une infrastructure réseau locale basée sur le domaine woodytoys.lab. Le réseau est organisé comme suit :
@@ -47,9 +47,9 @@ Le problème est apparu pendant les congés annuels, après le passage d’un co
 ## 2. 🔍 Collecte des symptômes
 
 
-### 🔍 Analyse des logs du serveur DHCP
+###  Analyse des logs du serveur DHCP
 
-#### 🛠️ Outil utilisé :
+####  Outil utilisé :
 - **Nom de l'outil :** Logs du service DHCP
 - **Machine utilisée :** Serveur DHCP (`192.168.0.1`)
 - **Output attendu :** Attribution d'une adresse IP unique à chaque client connecté
@@ -60,7 +60,7 @@ Le problème est apparu pendant les congés annuels, après le passage d’un co
 > <img width="988" height="248" alt="image" src="https://github.com/user-attachments/assets/0243fa94-6664-426f-b8b1-2342a1936c02" />
 
 >>  Echange vu sur wireshark
-#### 📋 Observations :
+#### Observations :
 1. Juste après le démarrage du service DHCP, un premier **broadcast DHCP Discover** est reçu depuis la machine `0e:64:7c:12:f3:46`.
 2. Le serveur répond avec une **offre DHCP** proposant l’adresse IP `192.168.0.10`.
 3. Avant la fin de cette transaction, un deuxième **broadcast Discover** est reçu depuis une autre machine `4e:19:cf:bd:07:10`.
@@ -70,12 +70,12 @@ Le problème est apparu pendant les congés annuels, après le passage d’un co
 7. Après un certain temps, le serveur attribue finalement l’adresse `192.168.0.10` à `4e:19:cf:bd:07:10`, probablement parce qu’elle a été libérée.
 8. La machine `0e:64:7c:12:f3:46` perd alors sa connectivité, n’ayant plus d’adresse IP.
 
-#### 🔎 Analyse :
+#### Analyse :
 Le serveur DHCP ne dispose que d’une seule adresse IP disponible (`192.168.0.10`). Cette adresse est attribuée à un seul poste à la fois, ce qui explique pourquoi **un seul poste peut se connecter à Internet**. Lorsque l’adresse est libérée, elle est réattribuée à un autre poste, provoquant une perte de connectivité pour le précédent.
 
 ---
 
-## 3. 🧠 Identification et description du problème
+## 3. Identification et description du problème
 
 ### Bug identifié :
 L’entreprise ne parvient pas à fournir une connexion Internet stable et simultanée à plusieurs postes de travail.
@@ -120,7 +120,7 @@ Le serveur DHCP dispose d’un pool d’adresses IP trop restreint, probablement
 > <img width="570" height="231" alt="image" src="https://github.com/user-attachments/assets/7b142bbe-7839-4564-b8dd-dc6f8b2a4802" />
 > <img width="564" height="151" alt="image" src="https://github.com/user-attachments/assets/54352d04-cfaa-4eec-9b04-26d0812ccc11" />
 
-## 🧾 Conclusion
+## Conclusion
 
 Le problème de connectivité instable sur le réseau de WoodyToys était dû à une mauvaise configuration du serveur DHCP, qui ne disposait que d’une seule adresse IP à distribuer. Grâce à l’analyse des logs et à l’élargissement de la plage d’adresses disponibles, tous les postes peuvent désormais se connecter à Internet de manière stable et simultanée. Le réseau fonctionne à nouveau normalement, et le directeur peut être rassuré : ce n’était pas un fantôme, juste une configuration trop limitée !
 
