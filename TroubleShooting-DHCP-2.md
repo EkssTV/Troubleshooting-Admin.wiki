@@ -44,7 +44,7 @@ Le problème est apparu pendant les congés annuels, après le passage d’un co
 
 ---
 
-## 2. 🔍 Collecte des symptômes
+## 2. Collecte des symptômes
 
 
 ###  Analyse des logs du serveur DHCP
