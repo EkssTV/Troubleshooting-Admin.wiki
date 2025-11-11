@@ -19,7 +19,7 @@ L’entreprise WoodyToys utilise une infrastructure réseau locale basée sur le
 - Clients :
 > - Deux postes de travail : direction et atelier 
 > - Systèmes d’exploitation : Linux
-> - Configuration IP : dynamique via DHC
+> - Configuration IP : dynamique via DHCP
 - Serveurs :
 > - Serveur DHCP :
 > > - Adresse IP : 192.168.0.1
@@ -87,12 +87,38 @@ Le serveur DHCP dispose d’un pool d’adresses IP trop restreint, probablement
 ---
 
 ## 4. 🛠️ Proposition de solution
+### ** Explication des changements effectués **:
+#### Avant modification :
 
-Une fois le problème identifié, il faut le corriger.
+<img width="700" height="346" alt="image" src="https://github.com/user-attachments/assets/3e1a5de7-944a-4a13-ad54-45916f44ccd4" />
+> Configuration du fichier dhcpd.conf avant modification :``` range 192.168.0.10 192.168.0.10;
+max-lease-time 12;```
+- Le serveur DHCP ne disposait que d’une seule adresse IP à attribuer (192.168.0.10).
+- Le temps de bail (lease time) était extrêmement court : seulement 12 secondes.
 
-### À inclure :
-- **Explication des changements effectués**
-- **Validation de la résolution** :
-  - Commandes utilisées pour prouver que le bug est résolu
-  - Preuve visuelle (screenshot ou output)
+####  Apres modification :
+
+<img width="717" height="448" alt="image" src="https://github.com/user-attachments/assets/1a52c952-67e9-4a2c-beb3-3d8a955e8587" />
+> Configuration du fichier dhcpd.conf apres modification : ```range 192.168.0.10 192.168.0.99;, max-lease-time 3600;```
+- La plage d’adresses IP a été élargie : elle va désormais de 192.168.0.10 à 192.168.0.99, ce qui permet au serveur DHCP d’attribuer jusqu’à 90 adresses différentes.
+- Le temps de bail a été augmenté à 3600 secondes (1 heure), ce qui évite que les adresses soient libérées trop rapidement.
+
+### **Validation de la résolution**:
+- Redémarrage du Service DHCP
+> <img width="616" height="284" alt="image" src="https://github.com/user-attachments/assets/4d820fa4-3276-4c7e-866e-aed3aefbfc79" />
+- Logs du server apres redémarrage : 
+> <img width="806" height="209" alt="image" src="https://github.com/user-attachments/assets/5052d80b-b51a-4824-9ab1-95264fedc7df" />
+- Echanges DHCP entre le serveur et les clients : 
+> <img width="801" height="142" alt="image" src="https://github.com/user-attachments/assets/7ee43a93-e162-431b-828b-f8a454892d3b" />
+- Vérification des IPs données : 
+> <img width="558" height="286" alt="image" src="https://github.com/user-attachments/assets/f639b999-6390-4c5b-9925-a0ec1269c7b8" />
+> <img width="788" height="290" alt="image" src="https://github.com/user-attachments/assets/0a7f9f29-7fc1-4400-ba19-bd8a621db7dd" />
+- Vérification de la connectivité avec Internet : 
+> <img width="570" height="231" alt="image" src="https://github.com/user-attachments/assets/7b142bbe-7839-4564-b8dd-dc6f8b2a4802" />
+> <img width="564" height="151" alt="image" src="https://github.com/user-attachments/assets/54352d04-cfaa-4eec-9b04-26d0812ccc11" />
+
+## 🧾 Conclusion
+
+Le problème de connectivité instable sur le réseau de WoodyToys était dû à une mauvaise configuration du serveur DHCP, qui ne disposait que d’une seule adresse IP à distribuer. Grâce à l’analyse des logs et à l’élargissement de la plage d’adresses disponibles, tous les postes peuvent désormais se connecter à Internet de manière stable et simultanée. Le réseau fonctionne à nouveau normalement, et le directeur peut être rassuré : ce n’était pas un fantôme, juste une configuration trop limitée !
+
 
