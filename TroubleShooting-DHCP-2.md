@@ -55,9 +55,11 @@ Le problème est apparu pendant les congés annuels, après le passage d’un co
 - **Output attendu :** Attribution d'une adresse IP unique à chaque client connecté
 - **Output obtenu :** Attribution d'une seule adresse IP (`192.168.0.10`) partagée entre deux machines
 > <img width="914" height="343" alt="image" src="https://github.com/user-attachments/assets/7b29cc61-7be2-4564-afba-24a686dde253" /> 
-> Logs du serveur DHCP
+
+>>  Logs du serveur DHCP
 > <img width="988" height="248" alt="image" src="https://github.com/user-attachments/assets/0243fa94-6664-426f-b8b1-2342a1936c02" />
-> Echange vu sur wireshark
+
+>>  Echange vu sur wireshark
 #### 📋 Observations :
 1. Juste après le démarrage du service DHCP, un premier **broadcast DHCP Discover** est reçu depuis la machine `0e:64:7c:12:f3:46`.
 2. Le serveur répond avec une **offre DHCP** proposant l’adresse IP `192.168.0.10`.
@@ -91,15 +93,16 @@ Le serveur DHCP dispose d’un pool d’adresses IP trop restreint, probablement
 #### Avant modification :
 
 <img width="700" height="346" alt="image" src="https://github.com/user-attachments/assets/3e1a5de7-944a-4a13-ad54-45916f44ccd4" />
-> Configuration du fichier dhcpd.conf avant modification :``` range 192.168.0.10 192.168.0.10;
-max-lease-time 12;```
+
+> Configuration du fichier dhcpd.conf avant modification :`range 192.168.0.10 192.168.0.10;max-lease-time 12;`
 - Le serveur DHCP ne disposait que d’une seule adresse IP à attribuer (192.168.0.10).
 - Le temps de bail (lease time) était extrêmement court : seulement 12 secondes.
 
 ####  Apres modification :
 
 <img width="717" height="448" alt="image" src="https://github.com/user-attachments/assets/1a52c952-67e9-4a2c-beb3-3d8a955e8587" />
-> Configuration du fichier dhcpd.conf apres modification : ```range 192.168.0.10 192.168.0.99;, max-lease-time 3600;```
+
+> Configuration du fichier dhcpd.conf apres modification : `range 192.168.0.10 192.168.0.99;, max-lease-time 3600;`
 - La plage d’adresses IP a été élargie : elle va désormais de 192.168.0.10 à 192.168.0.99, ce qui permet au serveur DHCP d’attribuer jusqu’à 90 adresses différentes.
 - Le temps de bail a été augmenté à 3600 secondes (1 heure), ce qui évite que les adresses soient libérées trop rapidement.
 
