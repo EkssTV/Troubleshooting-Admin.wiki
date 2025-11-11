@@ -1,4 +1,4 @@
-# <>
+# <Exo 2 : DHCP>
 
 **Auteur:**  Matthieu Decreme
 **Date :** 11-11-25
@@ -7,56 +7,82 @@
 
 ## 1. 🐞 Bug Report
 
-Un bug report permet à l'utilisateur de documenter un problème afin que ceux qui s'occuperont de le résoudre disposent de suffisamment d'informations pour pouvoir reproduire le bug dans leur propre environnement de test.
+### **Description du système** : 
+L’entreprise WoodyToys utilise une infrastructure réseau locale basée sur le domaine woodytoys.lab. Le réseau est organisé comme suit :
+- Plage d’adresses IP : 192.168.0.0/24
+- Routeur :
+> - Adresse IP : 192.168.0.254
+> - Connecté à Internet
+> - Fait office de passerelle pour le réseau local
+- Switch central :
+> - Relie tous les équipements du réseau local
+- Clients :
+> - Deux postes de travail : direction et atelier 
+> - Systèmes d’exploitation : Linux
+> - Configuration IP : dynamique via DHC
+- Serveurs :
+> - Serveur DHCP :
+> > - Adresse IP : 192.168.0.1
+> > - Attribue les adresses IP aux clients
+> - Serveur DNS (résolveur) :
+> > - Adresse IP : 192.168.0.2
+> > - Résout les noms de domaine pour les clients internes
 
-### Informations à inclure :
-- **Description du système** : OS, version, logiciel concerné, etc.
-- **Circonstances du bug** : étapes pour reproduire, inputs utilisés.
-- **Bug observé** : résultat obtenu vs résultat attendu.
+### **Circonstances du bug** : 
+Le problème est apparu pendant les congés annuels, après le passage d’un consultant dans l’entreprise. Depuis, les utilisateurs constatent un comportement étrange du réseau :
+- Un seul poste peut se connecter à Internet à la fois.
+- La connexion est instable et intermittente.
+- Lorsqu’un poste perd la connexion, un autre poste la récupère immédiatement.
+
+### **Bug observé**:
+- **Résultat obtenu :**  
+  Seul un poste de travail peut accéder à Internet à la fois. La connexion est instable et change de machine sans intervention humaine. Lorsqu’un poste perd sa connexion, un autre la récupère immédiatement.
+
+- **Résultat attendu :**  
+  Tous les postes de travail devraient pouvoir accéder à Internet simultanément, de manière stable et continue.
+
 
 ---
 
 ## 2. 🔍 Collecte des symptômes
 
-Après la description du bug vient la phase d'enquête. Vous devez récolter un maximum d'indices pour faire la lumière sur le problème rencontré. Pour cela, à vous d'utiliser les bons outils !
 
-### Pour chaque outil utilisé :
-- **Nom de l'outil**
-- **Machine ou lien utilisé + paramètres**
-- **Output attendu**
-- **Output obtenu** (screenshot ou texte)
-- **Analyse** : comparaison entre output attendu et obtenu + interprétation
+### 🔍 Analyse des logs du serveur DHCP
 
-### 🧰 Liste des outils recommandés :
-#### Obligatoires :
-- Wireshark
-- netstat
-- logs du/des services concernés
+#### 🛠️ Outil utilisé :
+- **Nom de l'outil :** Logs du service DHCP
+- **Machine utilisée :** Serveur DHCP (`192.168.0.1`)
+- **Output attendu :** Attribution d'une adresse IP unique à chaque client connecté
+- **Output obtenu :** Attribution d'une seule adresse IP (`192.168.0.10`) partagée entre deux machines
+> <img width="914" height="343" alt="image" src="https://github.com/user-attachments/assets/7b29cc61-7be2-4564-afba-24a686dde253" /> 
+> Logs du serveur DHCP
+> <img width="988" height="248" alt="image" src="https://github.com/user-attachments/assets/0243fa94-6664-426f-b8b1-2342a1936c02" />
+> Echange vu sur wireshark
+#### 📋 Observations :
+1. Juste après le démarrage du service DHCP, un premier **broadcast DHCP Discover** est reçu depuis la machine `0e:64:7c:12:f3:46`.
+2. Le serveur répond avec une **offre DHCP** proposant l’adresse IP `192.168.0.10`.
+3. Avant la fin de cette transaction, un deuxième **broadcast Discover** est reçu depuis une autre machine `4e:19:cf:bd:07:10`.
+4. Le serveur indique qu’il **n’a plus d’adresse IP disponible** et ne propose rien.
+5. L’échange initial se termine correctement : `0e:64:7c:12:f3:46` reçoit l’adresse IP `192.168.0.10`.
+6. La machine `4e:19:cf:bd:07:10` continue d’envoyer des **broadcasts DHCP Discover** sans réponse.
+7. Après un certain temps, le serveur attribue finalement l’adresse `192.168.0.10` à `4e:19:cf:bd:07:10`, probablement parce qu’elle a été libérée.
+8. La machine `0e:64:7c:12:f3:46` perd alors sa connectivité, n’ayant plus d’adresse IP.
 
-#### Optionnels selon le cas :
-- ping  
-- traceroute  
-- `ip a`  
-- `dig` / `nslookup`  
-- affichage de fichiers systèmes  
-- nmap  
-- ...
-
-> **Note :** À ce stade, n'examinez pas encore les fichiers de configuration. Vos déductions vous guideront vers les bons endroits à inspecter.
+#### 🔎 Analyse :
+Le serveur DHCP ne dispose que d’une seule adresse IP disponible (`192.168.0.10`). Cette adresse est attribuée à un seul poste à la fois, ce qui explique pourquoi **un seul poste peut se connecter à Internet**. Lorsque l’adresse est libérée, elle est réattribuée à un autre poste, provoquant une perte de connectivité pour le précédent.
 
 ---
 
 ## 3. 🧠 Identification et description du problème
 
-Sur base des indices récoltés, formulez une hypothèse expliquant le bug observé. Il doit y avoir un lien clair entre les indices et l'hypothèse.
+### Bug identifié :
+L’entreprise ne parvient pas à fournir une connexion Internet stable et simultanée à plusieurs postes de travail.
 
-### Exemple fictif :
-> Mon "bug" est la disparition du chocolat de l'armoire à friandise alors qu'il y avait une tablette complète une heure plus tôt.  
-> Indice : mon fils a du chocolat sur le visage  
-> **Hypothèse** : mon fils a mangé le chocolat.
+### Indice :
+Les logs du serveur DHCP montrent qu’il ne parvient pas à répondre à plusieurs requêtes DHCP Discover. Il attribue une seule adresse IP (`192.168.0.10`) et indique qu’il n’a plus d’adresses disponibles pour les autres machines.
 
-Votre hypothèse devrait vous indiquer une erreur probable dans les configurations.  
-➡️ **Vérifiez maintenant dans les fichiers de configuration si elle est correcte.**
+### Hypothèse :
+Le serveur DHCP dispose d’un pool d’adresses IP trop restreint, probablement limité à une seule adresse (`192.168.0.10`).
 
 ---
 
