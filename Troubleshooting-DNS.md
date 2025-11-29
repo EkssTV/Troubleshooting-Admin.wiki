@@ -101,7 +101,7 @@ La récursion est activée sur le résolveur DNS mais n’est pas autorisée pou
 
 ---
 
-## 4. 🛠️ Proposition de solution
+## 4. Proposition de solution
 
 ### Explication des changements effectués
 
