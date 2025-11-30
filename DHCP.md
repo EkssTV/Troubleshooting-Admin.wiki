@@ -22,4 +22,5 @@ l’option **DHCP** dans l’onglet *Desktop → IP Configuration*.
 ## Commande a retenir 
 
 - Sur l'interface d'un router coté client DHCP (le client est hors du réseaux du server DHCP donc doit laisser passer un broadcast)
-`ip helper-address A.B.C.D` => address' server DHCP
+
+> `ip helper-address A.B.C.D` => address' server DHCP
