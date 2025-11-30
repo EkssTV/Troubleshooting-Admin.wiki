@@ -35,15 +35,19 @@ no shut
 interface g0/0.20
 encapsulation dot1Q 20
 ip address 192.168.20.1 255.255.255.0
+no shut
 
 interface g0/0.30
 encapsulation dot1Q 30
 ip address 192.168.30.1 255.255.255.0
+ip helper-address 192.168.10.2
+no shut
 
 interface g0/0.40
 encapsulation dot1Q 40
 ip address 192.168.40.1 255.255.255.0
-ip helper-address 192.168.10.2
+no shut
+
 
 interface g0/1
 ip address 192.168.10.1 255.255.255.0
@@ -63,18 +67,22 @@ no shut
 interface fa0/1
 switchport mode access
 switchport access vlan 40
+no shut
 
 interface fa0/2
 switchport mode access
 switchport access vlan 20
+no shut
 
 interface fa0/3
 switchport mode access
 switchport access vlan 30
+no shut
 
 interface fa0/4
 switchport mode trunk
 switchport trunk allowed vlan 20,30,40
+no shut
 
 ! Creation des vlans
 vlan 20 
