@@ -3,9 +3,9 @@ Mettre toute les config ip sur les machines
 
 ## ⚙️ Étapes de configuration dans Packet Tracer
 1. **Configurer les adresses IPs fixes** :
-   -`192.168.0.2` : Server DHCP
-   -`192.168.0.3` : Server DNS et www
-   -`192.168.10.4` : PC1
+   - `192.168.0.2` : Server DHCP
+   - `192.168.0.3` : Server DNS et www
+   - `192.168.0.4` : PC1
 2. **Activer le service DHCP server ** :
    - Onglet *Services → DHCP*
    - Cliquer sur **On** pour activer
