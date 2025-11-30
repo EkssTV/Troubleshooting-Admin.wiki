@@ -12,7 +12,7 @@ Hello tout le monde voici ma synthèse pour réseaux, il y a tout les concepts v
 
 * [NAT]() => Date : not done yet
 
-* [DHCP]() => Date : not done yet
+* [DHCP](https://github.com/EkssTV/Troubleshooting-Admin/wiki/DHCP) => Date : 30-11-25
 
 * [ACL]() => Date : not done yet
 
