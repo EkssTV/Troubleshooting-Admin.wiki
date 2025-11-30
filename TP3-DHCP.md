@@ -19,7 +19,7 @@ VLAN 30 PRD
 ----Pool server DHCP 
 gateaway 192.168.30.1
 dns 192.168.20.3
-start ip 192.168.30.1
+start ip 192.168.30.2
 range 50
 
 ---COnfig r1
@@ -53,10 +53,28 @@ no shut
 en
 conf t
 hostname S1
+ip default-gateaway 192.168.20.1
 
 !interface 
 interface vlan 20 
 ip address 192.168.20.252 255.255.255.0
+no shut 
+
+interface fa0/1
+switchport mode access
+switchport access vlan 40
+
+interface fa0/2
+switchport mode access
+switchport access vlan 20
+
+interface fa0/3
+switchport mode access
+switchport access vlan 30
+
+interface fa0/4
+switchport mode trunk
+switchport trunk allowed vlan 20,30,40
 
 ! Creation des vlans
 vlan 20 
@@ -68,3 +86,6 @@ exit
 vlan 40
 name IT
 exit
+
+
+
