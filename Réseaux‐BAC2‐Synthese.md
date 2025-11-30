@@ -22,6 +22,6 @@ Hello tout le monde voici ma synthèse pour réseaux, il y a tout les concepts v
 
 * [Config basique Réseaux 1]() => Date : not done yet
 
-* [TPs]() => Date : not done yet
+* [TPs](https://github.com/EkssTV/Troubleshooting-Admin/wiki/TPs) => Date : not done yet
 
 * [Labo récap]() => Date : not done yet
