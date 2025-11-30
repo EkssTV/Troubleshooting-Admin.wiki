@@ -53,11 +53,18 @@ interface g0/1
 ip address 192.168.10.1 255.255.255.0
 no shut
 
+router rip
+version 2
+network 192.168.10.0
+network 192.168.20.0
+network 192.168.30.0
+network 192.168.40.0
+
 -- config s1
 en
 conf t
 hostname S1
-ip default-gateaway 192.168.20.1
+ip default-gateway 192.168.20.1
 
 !interface 
 interface vlan 20 
