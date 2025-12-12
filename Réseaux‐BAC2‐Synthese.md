@@ -24,4 +24,4 @@ Hello tout le monde voici ma synthèse pour réseaux, il y a tout les concepts v
 
 * [TPs](https://github.com/EkssTV/Troubleshooting-Admin/wiki/TPs) => Date : 30-11-25
 
-* [Labo récap]() => Date : not done yet
+* [Labo récap](https://github.com/EkssTV/Troubleshooting-Admin/wiki/TP-exam-style) => Date : 12-12-25
