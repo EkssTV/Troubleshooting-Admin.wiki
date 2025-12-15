@@ -49,7 +49,7 @@ Les employés savent consulter leurs emails via mutt, mais n'arrivent pas à en 
 
 ### Bug observé
 - **Résultat obtenu :**  
-  Les postes de travail parviennent à consulter leur boite mail mais n'arrive donc pas à envoyer de mail.
+  Les postes de travail parviennent à consulter leur boîte mail mais n'arrivent pas à envoyer de mail.
 - **Résultat attendu :**  
   Tous les postes de travail devraient pouvoir accéder au service mail pour consulter leurs emails et en envoyer
 
@@ -127,7 +127,7 @@ Le protocole **SMTP** rejette systématiquement les destinataires lors de l’en
 
 ### Hypothèse : 
 Le serveur applique une politique de filtrage trop restrictive :  
--  Les networks acceptés sont érronés.
+-  La configuration des réseaux acceptés sont erronés.
 
 ---
 
@@ -140,7 +140,7 @@ Le serveur applique une politique de filtrage trop restrictive :
 <img width="691" height="460" alt="image" src="https://github.com/user-attachments/assets/b068fa62-070c-44ed-802f-682230392485" />
 
 > **Configuration du service postfix avant modification :**  
-> - Les réseaux autorisée n’était pas en accord avec le réseau interne (`192.168.0.0/24`).  
+> - Les réseaux autorisés n’étaient pas en accord avec le réseau interne (`192.168.0.0/24`).  
 > - La configuration n’acceptait que les adresses provenant de `182.168.0.0/24`, son localhost (`127.0.0.1`) et refusait toutes les autres.
 
 ---
@@ -148,10 +148,10 @@ Le serveur applique une politique de filtrage trop restrictive :
 #### Après modification
 <img width="779" height="526" alt="image" src="https://github.com/user-attachments/assets/9bc215c5-2e0b-45d2-8d9b-8b40b0a9208d" />
 
-> **Configuration du service postfix apres modification :**  
-> - Les réseaux autorisée est désormais alignée avec le réseau interne (`192.168.0.0/24`).  
+> **Configuration du service postfix après modification :**  
+> - Les réseaux autorisés sont désormais alignés avec le réseau interne (`192.168.0.0/24`).  
 > - La configuration accepte uniquement les adresses provenant de `192.168.0.0/24` et de l’adresse localhost (`127.0.0.1`).  
-> - Toutes les autres réseaux externes sont refusées, garantissant sécurité et cohérence avec l’infrastructure.
+> - Tous les autres réseaux externes sont refusés, garantissant sécurité et cohérence avec l’infrastructure.
 
 ### Validation de la résolution
 
@@ -160,7 +160,7 @@ Le serveur applique une politique de filtrage trop restrictive :
 - **Envoi d'email** :  
   <img width="817" height="577" alt="Capture d&#39;écran 2025-12-15 123529" src="https://github.com/user-attachments/assets/8f21e400-736b-4c57-a307-8c73d7f3a633" />
 
-  > L'envois de l'email a bien été effectué
+  > L'envoi de l'email a bien été effectué
 - **Observation des logs de postfix** :  
   
 <img width="1735" height="90" alt="Capture d&#39;écran 2025-12-15 124511" src="https://github.com/user-attachments/assets/c6e883e7-e9b3-45c5-8c27-10f6d809fa5b" />
@@ -171,7 +171,7 @@ Le serveur applique une politique de filtrage trop restrictive :
    
 <img width="1641" height="403" alt="Capture d&#39;écran 2025-12-15 123802" src="https://github.com/user-attachments/assets/6127b40f-70a8-4cef-ab03-178645539437" />
 
-  > L’échange montre la démarche complète d'envois d'un email sans erreur
+  > L’échange montre la démarche complète d'envoi d'un email sans erreur
 
 ## Conclusion
 
