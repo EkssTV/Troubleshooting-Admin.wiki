@@ -49,10 +49,13 @@ Retrouvez les informations suivantes sur le container lancé précédemment :
 
 2. Comparez l'output de cette commande avec la vue correspondante de l'interface graphique.  
 <img width="1777" height="216" alt="image" src="https://github.com/user-attachments/assets/2fbd32e8-c2d8-410b-a750-cab8be0219e3" />
+
 `Littéralement le même mais en plus joli`
 
 3. Essayez de trouver la commande qui vous permettra de supprimer cette image.  C'est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l'espace sur le disque! 
+
 `docker image rm hello-world:latest`
+
 > Il faut bien que plus aucun container ayant pour racine cette image existe
 
 ## 2. Utiliser un container
@@ -60,17 +63,31 @@ Retrouvez les informations suivantes sur le container lancé précédemment :
 ### 2.1. Interagir avec un container
 
 1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus? 
+> L'option `i` ajoute le fait de d'attendre les entrées clavier se qui est donc indispensable pour un shell
+
+> L'option `t` ajoute la capacité a avoir un affichage "humain" et d'émuler un vrai terminal 
+
 2. Chaque container Docker est destiné à exécuter une commande unique.  Quelle est-elle dans ce cas-ci? 
+`bash`
 3. Dans le container, quels sont les processus présents?  Et leurs PIDs? 
+> `PID : 1 => Bash`
+> `PID : 11 => ps`
+
 4. Avec quel utilisateur êtes-vous loggé? 
+`root`
 5. Votre container a-t'il accès à Internet?  Qui est son résolveur? 
+<img width="1290" height="429" alt="image" src="https://github.com/user-attachments/assets/37ec56fb-eda1-419d-a2bf-397a9c0aa85c" />
+<img width="1357" height="393" alt="image" src="https://github.com/user-attachments/assets/f517355a-235a-4c09-884a-c06e43ec9a53" />
 
 ### 2.2. Inspecter un container
 
 
 1. Chaque container dispose d'une interface réseau.  Quelle est l'adresse **IP** de l'interface de votre container? 
+<img width="1336" height="516" alt="image" src="https://github.com/user-attachments/assets/b7ece5a3-6a26-4226-9a99-5e4155a39b03" />
+`172.17.0.3/16`
+`127.0.0.1/8 (loopback)`
 2.  Votre container a-t'il des **ports** ouverts?  
-
+`Non`
 
 ### 2.3. Faire tourner un service dans un container
 
