@@ -123,11 +123,21 @@ COPY index.html /usr/share/nginx/html
 > Après avoir crée mon image je vais donc vérifier ci elle a fonctionné en créant un conteneur  depuis cette image
 <img width="1255" height="78" alt="image" src="https://github.com/user-attachments/assets/d1af409f-c87a-490d-b13c-9efd0f3fc240" />
 > Et tout va bien ! 
+
 ## Exercices récapitulatifs
 
-Documentez ici la réalisation des exercices, via des explications et des snapshots. 
 ### 4.1. Démarrer un serveur Web Apache
 
+> J'ai donc crée un dockerfile en choisissant httpd:2.4 un des plus connu 
+```FROM httpd:2.4
+RUN apt update
+COPY index.html /usr/local/apache2/htdocs/
+```  
+> Ensuite j'ai crée l'image avec ceci et crée le container .
+<img width="1711" height="705" alt="image" src="https://github.com/user-attachments/assets/e2ab9f3b-484b-4fcb-80aa-6800dd4095cb" />
+<img width="1495" height="74" alt="image" src="https://github.com/user-attachments/assets/8865414a-5366-4ca9-922e-e1650ca644b6" />
+
+> Tout a donc fonctionné et j'ai eu accès a mon index.html via mon port 80
 
 ### 4.2. Lancer un résolveur Bind dans un container Docker
 
