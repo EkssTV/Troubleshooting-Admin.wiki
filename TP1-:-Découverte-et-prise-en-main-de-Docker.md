@@ -87,6 +87,7 @@ Retrouvez les informations suivantes sur le container lancé précédemment :
 `172.17.0.3/16`
 `127.0.0.1/8 (loopback)`
 2.  Votre container a-t'il des **ports** ouverts?  
+
 `Non`
 
 ### 2.3. Faire tourner un service dans un container
@@ -94,16 +95,34 @@ Retrouvez les informations suivantes sur le container lancé précédemment :
 
 
 - Qu'avez-vous observé au niveau des "ports" ?  Expliquez et illustrez votre réponse avec des screenshots. 
+> Je crée un container sur base de l'image officielle "nginx" qui est un serveur web avec ses dépendances installées. 
+> Le serveur écoute bien sur le port 80 du container mais donc pas accessible depuis le pc hôte donc une crée une redirection de port "publication de port".
 
+> Apres avoir relancé et utiliser la publication de port :
+
+<img width="2679" height="132" alt="image" src="https://github.com/user-attachments/assets/51314420-0d9e-4c80-a27c-3e5d4cffd606" />
+
+`Mon port 80 est bien redirigé par Docker : Windows écoute sur le port 80 et l’envoie directement vers le port 80 de mon conteneur Nginx.`
 
 ## 3. Construire des images
 
 ### 3.1. Figer un container 
-
+> Apres avoir modifié un container nginx, j'ai crée une image sur celle ci donc maintenant mon image a les modifications et sert de template pour crée un container avec les caractéristiques que j'ai implémenté précédement
 
 ### 3.2. Créer une image sur base d'un Dockerfile
-
-
+> J'ai donc crée un fichier avec des instructions pour la création de l'image 
+```FROM nginx:latest
+RUN apt update
+RUN apt install -y nano net-tools
+RUN apt install -y nano iproute2
+RUN apt install -y nano iputils-ping
+COPY index.html /usr/share/nginx/html
+```
+> Ensuite j'ai donc lancé la construction de l'image avec ce Dockerfile
+<img width="1344" height="46" alt="image" src="https://github.com/user-attachments/assets/4818c3f3-d170-4992-9c30-9841956b0d97" />
+> Après avoir crée mon image je vais donc vérifier ci elle a fonctionné en créant un conteneur  depuis cette image
+<img width="1255" height="78" alt="image" src="https://github.com/user-attachments/assets/d1af409f-c87a-490d-b13c-9efd0f3fc240" />
+> Et tout va bien ! 
 ## Exercices récapitulatifs
 
 Documentez ici la réalisation des exercices, via des explications et des snapshots. 
