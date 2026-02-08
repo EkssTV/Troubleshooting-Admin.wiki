@@ -129,7 +129,8 @@ COPY index.html /usr/share/nginx/html
 ### 4.1. Démarrer un serveur Web Apache
 
 > J'ai donc crée un dockerfile en choisissant httpd:2.4 un des plus connu 
-```FROM httpd:2.4
+```
+FROM httpd:2.4
 RUN apt update
 COPY index.html /usr/local/apache2/htdocs/
 ```  
@@ -138,6 +139,7 @@ COPY index.html /usr/local/apache2/htdocs/
 <img width="1495" height="74" alt="image" src="https://github.com/user-attachments/assets/8865414a-5366-4ca9-922e-e1650ca644b6" />
 
 > Tout a donc fonctionné et j'ai eu accès a mon index.html via mon port 80
+> J'ai pas reussi a faire fonctionner deux VirtualHost
 
 ### 4.2. Lancer un résolveur Bind dans un container Docker
 
